@@ -1,0 +1,40 @@
+# ── Paint job ────────────────────────────────────────────────
+# CRT/bloom shaders wash out on light backgrounds — pin dark while they're on.
+# If you drop the shader stack, restore auto-switching:
+# theme = dark:Catppuccin Mocha,light:Catppuccin Latte
+theme = Catppuccin Mocha
+background-opacity = 0.92
+background-blur = 16
+macos-titlebar-style = tabs
+macos-icon = holographic
+# previous padding, in case the roomy look doesn't stick:
+# window-padding-x = 8
+# window-padding-y = 6
+window-padding-x = 28
+window-padding-y = 22
+window-padding-balance = true
+font-thicken = true
+cursor-style = block
+# shell integration normally switches to a bar cursor at the prompt; keep block everywhere
+shell-integration-features = no-cursor
+
+# ── Underglow & hydraulics ───────────────────────────────────
+# Shaders stack in order: cursor trail first, then CRT warps
+# everything (trail included), then bloom glows on top.
+custom-shader = shaders/cursor_warp.glsl
+custom-shader = shaders/bettercrt.glsl
+custom-shader = shaders/bloom.glsl
+# Tasteful daily-driver alternative to the CRT stack:
+# custom-shader = shaders/starfield.glsl
+custom-shader-animation = always
+
+# ── Sound system ─────────────────────────────────────────────
+notify-on-command-finish = unfocused
+notify-on-command-finish-action = bell,notify
+notify-on-command-finish-after = 10s
+
+# ── Controls ─────────────────────────────────────────────────
+# global: needs Accessibility permission for Ghostty
+# (System Settings → Privacy & Security → Accessibility)
+# keybind = global:cmd+grave_accent=toggle_quick_terminal
+keybind = performable:ctrl+c=copy_to_clipboard
